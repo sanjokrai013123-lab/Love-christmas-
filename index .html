@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Love Letter for Prinsha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(to bottom, #0a1f44, #2c3e50);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: white;
+      font-size: 1em;
+      user-select: none;
+      pointer-events: none;
+      animation: fall 10s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    .letter {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 50px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 600px;
+      backdrop-filter: blur(10px);
+    }
+
+    .letter h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: 3em;
+      margin-bottom: 20px;
+      color: #ffecb3;
+    }
+
+    .letter p {
+      font-size: 1.2em;
+      line-height: 1.6;
+      color: #fff;
+    }
+
+    .heart {
+      color: #ff4d6d;
+      font-size: 2em;
+      display: inline-block;
+      margin-top: 20px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="letter">
+    <h1>To Prinsha 💖</h1>
+    <p>My dear Prinsha,</p>
+    <p>This Christmas, I want you to know that you light up my world like the brightest Christmas star.  
+       Every snowflake reminds me of the uniqueness of our love, gentle, magical, and pure.</p>
+    <p>May this festive season bring you endless joy, laughter, and warmth,  
+       just like the love I feel for you every single day.</p>
+    <p>Merry Christmas, my love. ❄️🎄</p>
+    <span class="heart">❤️</span>
+  </div>
+
+  <script>
+    // Snowflake animation
+    const snowflakes = [];
+    const snowCount = 50;
+
+    for (let i = 0; i < snowCount; i++) {
+      const snowflake = document.createElement('div');
+      snowflake.className = 'snowflake';
+      snowflake.style.left = Math.random() * window.innerWidth + 'px';
+      snowflake.style.fontSize = Math.random() * 20 + 10 + 'px';
+      snowflake.innerHTML = '❄';
+      document.body.appendChild(snowflake);
+      snowflakes.push(snowflake);
+    }
+
+    function animateSnow() {
+      snowflakes.forEach(snowflake => {
+        const currentTop = parseFloat(snowflake.style.top) || -10;
+        snowflake.style.top = (currentTop + Math.random() * 2) + 'px';
+        if (currentTop > window.innerHeight) {
+          snowflake.style.top = '-10px';
+          snowflake.style.left = Math.random() * window.innerWidth + 'px';
+        }
+      });
+      requestAnimationFrame(animateSnow);
+    }
+
+    animateSnow();
+  </script>
+</body>
+</html>
